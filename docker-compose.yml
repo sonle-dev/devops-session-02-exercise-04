@@ -1,0 +1,30 @@
+services:
+  nginx_proxy:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - user_service
+      - product_service
+    networks:
+      - storex_net
+
+  user_service:
+    image: storex-user:latest
+    expose:
+      - "8081"
+    networks:
+      - storex_net
+
+  product_service:
+    image: storex-product:latest
+    expose:
+      - "8082"
+    networks:
+      - storex_net
+
+networks:
+  storex_net:
+    driver: bridge
